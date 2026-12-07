@@ -3,7 +3,7 @@ import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
 import { INITIAL_PLACES } from './data/initialPlaces';
 import { ExplorarPage } from './pages/ExplorarPage';
-import { InicioPage } from './pages/InicioPage';
+import { LandingPage } from './pages/LandingPage';
 import { SobrePage } from './pages/SobrePage';
 import { CancunPlace, PageId, PlaceCategory } from './types/cancun';
 
@@ -28,6 +28,11 @@ export default function App() {
   const [places, setPlaces] = useState<CancunPlace[]>(() => loadPlaces());
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [selectedPlaceId, setSelectedPlaceId] = useState<string | null>(null);
+  const [exploreFilterSeed, setExploreFilterSeed] = useState<{
+    query: string;
+    category: string;
+    token: number;
+  }>({ query: '', category: 'Todos', token: 0 });
 
   useEffect(() => {
     try {
@@ -53,6 +58,18 @@ export default function App() {
     setCurrentPage('explorar');
     setIsAddModalOpen(false);
     setSelectedPlaceId(placeId);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleExploreWithFilter = (query: string, category: string) => {
+    setExploreFilterSeed((prev) => ({
+      query,
+      category,
+      token: prev.token + 1,
+    }));
+    setSelectedPlaceId(null);
+    setIsAddModalOpen(false);
+    setCurrentPage('explorar');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -180,17 +197,19 @@ export default function App() {
 
       <main className="flex-1">
         {currentPage === 'inicio' && (
-          <InicioPage
+          <LandingPage
             places={places}
             onNavigate={handleNavigate}
             onOpenAddPlace={handleOpenAddPlace}
             onSelectPlace={handleSelectPlaceFromOtherPage}
+            onExploreWithFilter={handleExploreWithFilter}
           />
         )}
 
         {currentPage === 'explorar' && (
           <ExplorarPage
             places={places}
+            initialFilterSeed={exploreFilterSeed}
             isAddModalOpen={isAddModalOpen}
             onOpenAddModal={() => setIsAddModalOpen(true)}
             onCloseAddModal={() => setIsAddModalOpen(false)}

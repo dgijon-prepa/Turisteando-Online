@@ -20,6 +20,7 @@ import { exportPlacesToPdf } from '../utils/exportPlacesPdf';
 
 interface ExplorarPageProps {
   places: CancunPlace[];
+  initialFilterSeed?: { query: string; category: string; token: number };
   isAddModalOpen: boolean;
   onOpenAddModal: () => void;
   onCloseAddModal: () => void;
@@ -62,6 +63,7 @@ function computeAverage(place: CancunPlace): number {
 
 export function ExplorarPage({
   places,
+  initialFilterSeed,
   isAddModalOpen,
   onOpenAddModal,
   onCloseAddModal,
@@ -72,10 +74,18 @@ export function ExplorarPage({
   onDeletePlace,
   onAddReview,
 }: ExplorarPageProps) {
-  const [searchQuery, setSearchQuery] = useState('');
-  const [activeCategory, setActiveCategory] = useState<'Todos' | PlaceCategory>('Todos');
+  const [searchQuery, setSearchQuery] = useState(initialFilterSeed?.query ?? '');
+  const [activeCategory, setActiveCategory] = useState<'Todos' | PlaceCategory>(
+    initialFilterSeed?.category ?? 'Todos'
+  );
   const [sortBy, setSortBy] = useState<SortOption>('rating');
   const [feedbackMessage, setFeedbackMessage] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!initialFilterSeed || initialFilterSeed.token === 0) return;
+    setSearchQuery(initialFilterSeed.query);
+    setActiveCategory(initialFilterSeed.category);
+  }, [initialFilterSeed]);
 
   // 3-dot card menu & edit/delete state
   const [openMenuPlaceId, setOpenMenuPlaceId] = useState<string | null>(null);

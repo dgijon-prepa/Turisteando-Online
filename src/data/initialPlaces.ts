@@ -136,30 +136,13 @@ export const INITIAL_PLACES: CancunPlace[] = [
 
 export const CREATORS: CreatorProfile[] = [
   {
-    id: 'creator-1',
-    initials: 'JM',
-    name: 'Equipo Turisteando Online — Diseño & Arquitectura',
-    role: 'Experiencia de usuario y curaduría local',
-    bio: 'Encargados de estructurar una plataforma clara, accesible y enfocada en destacar tanto los íconos costeros como los rincones cotidianos del centro de Cancún.',
-    contribution: 'Diseño visual, paleta caribeña y estructura de navegación',
-    favoritePlaceName: 'Playa Delfines (El Mirador)',
-  },
-  {
-    id: 'creator-2',
-    initials: 'TO',
-    name: 'Equipo Turisteando Online — Desarrollo Web',
-    role: 'Ingeniería frontend y sistema de reseñas',
-    bio: 'Responsables de construir el flujo interactivo para que cualquier visitante o residente pueda registrar nuevos sitios, filtrar categorías y publicar reseñas en segundos.',
-    contribution: 'Lógica de catálogo, filtros dinámicos y almacenamiento',
-    favoritePlaceName: 'Cenote Verde Lucero',
-  },
-  {
-    id: 'creator-3',
-    initials: 'QR',
-    name: 'Comunidad Exploradora Quintana Roo',
-    role: 'Contenido local y verificación de rutas',
-    bio: 'Colaboradores que documentan horarios recomendados, recomendaciones prácticas de acceso y experiencias reales en playas, cenotes y mercados locales.',
-    contribution: 'Guías prácticas, horarios sugeridos y reseñas iniciales',
-    favoritePlaceName: 'Mercado 28 y Antojitos del Centro',
+    id: 'creator-daira',
+    initials: 'DQ',
+    name: 'Daira Gijon',
+    role: 'Creadora y diseñadora de Turisteando Online',
+    bio: 'Impulsora de este espacio digital pensado para reunir recomendaciones locales, facilitar el registro de lugares en Cancún y compartir reseñas reales de la comunidad.',
+    contribution: 'Idea original, diseño de experiencia y curaduría de Cancún',
+    favoritePlaceName: 'Playa Delfines',
   },
 ];
+

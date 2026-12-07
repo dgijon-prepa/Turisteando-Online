@@ -74,8 +74,11 @@ export default function App() {
   };
 
   const handleSelectPlaceByName = (placeName: string) => {
+    const target = placeName.toLowerCase();
     const found = places.find(
-      (p) => p.name.toLowerCase() === placeName.toLowerCase()
+      (p) =>
+        p.name.toLowerCase() === target ||
+        p.name.toLowerCase().includes(target)
     );
     setCurrentPage('explorar');
     setIsAddModalOpen(false);

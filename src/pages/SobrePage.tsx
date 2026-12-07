@@ -62,25 +62,25 @@ export function SobrePage({
         </div>
       </section>
 
-      {/* Creators Grid */}
+      {/* Creator Section (Centered) */}
       <section aria-labelledby="creadores-titulo" className="space-y-6">
-        <div>
+        <div className="text-center max-w-2xl mx-auto">
           <h2
             id="creadores-titulo"
             className="font-display text-2xl md:text-3xl font-bold tracking-tight text-white"
           >
-            Equipo y colaboradores
+            Creadora del proyecto
           </h2>
-          <p className="mt-1.5 text-base text-white/95 max-w-2xl">
-            Las personas y áreas encargadas de diseñar, desarrollar y mantener viva esta guía comunitaria.
+          <p className="mt-1.5 text-base text-white/95">
+            Conoce quién diseñó y dio vida a esta guía comunitaria sobre Cancún.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="flex justify-center">
           {CREATORS.map((creator) => (
             <article
               key={creator.id}
-              className="bg-[#010C59] border border-white/20 rounded-2xl p-7 flex flex-col justify-between gap-6"
+              className="w-full max-w-lg bg-[#010C59] border border-white/20 rounded-2xl p-7 md:p-8 flex flex-col justify-between gap-6"
             >
               <div className="space-y-4">
                 <div className="flex items-center gap-4">
@@ -91,14 +91,16 @@ export function SobrePage({
                     {creator.initials}
                   </div>
                   <div>
-                    <h3 className="font-display text-lg font-bold text-white leading-snug">
+                    <h3 className="font-display text-xl font-bold text-white leading-snug">
                       {creator.name}
                     </h3>
                     <p className="text-xs text-white/75 mt-0.5">{creator.role}</p>
                   </div>
                 </div>
 
-                <p className="text-sm text-white/85 leading-relaxed">{creator.bio}</p>
+                <p className="text-sm md:text-base text-white/85 leading-relaxed">
+                  {creator.bio}
+                </p>
 
                 <div className="pt-2 border-t border-white/15 space-y-1.5 text-xs text-white/80">
                   <p>

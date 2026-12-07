@@ -1,0 +1,6 @@
+{
+  "name": "Cancún Vivo",
+  "description": "Plataforma comunitaria para descubrir, agregar y reseñar los mejores lugares de Cancún, Quintana Roo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
